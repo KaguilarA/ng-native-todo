@@ -6,6 +6,7 @@ import { AppRegistry, Image, Platform, processColor } from 'react-native';
 import { mount } from '@ng-native/platform';
 import { currentConditions, deviceTokens, watchConditions } from '@ng-native/device';
 import { getFabricUIManager, registerPlatformComponents } from '@ng-native/fabric';
+import { appProviders } from './app/app.config';
 import { App } from './app/app.ts';
 
 registerPlatformComponents(Platform.OS);
@@ -14,7 +15,7 @@ registerPlatformComponents(Platform.OS);
 const mountOptions = () => ({
   // Colours, as the integers the platform wants.
   processColor,
-  providers: [provideWebCompat()],
+  providers: appProviders(),
   // What `@media` resolves against. Without it every media query is false and a responsive
   // layout renders as its smallest case.
   conditions: currentConditions(),
@@ -49,5 +50,3 @@ if (process.env.EXPO_PUBLIC_DEVICE_TESTS) {
     app.applicationRef.onDestroy(stopWatching);
   });
 }
-
-import { provideWebCompat } from '@ng-native/web-compat';

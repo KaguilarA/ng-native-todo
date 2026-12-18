@@ -1,22 +1,36 @@
-import { render, screen, userEvent } from '@ng-native/testing';
-import { provideWebCompat } from '@ng-native/web-compat';
+import { inject, provideAppInitializer } from '@angular/core';
+import { Router } from '@angular/router';
+import { render, screen, userEvent, settle } from '@ng-native/testing';
 import { expect, test } from 'vitest';
-import { App } from './app.ts';
+import { App } from './app';
+import { appProviders } from './app.config';
 
-test('crear, completar, filtrar y eliminar', async () => {
-  await render(App, { providers: [provideWebCompat()] });
+test('conserva tareas al navegar por los cuatro filtros', async () => {
+  let router!: Router;
+  await render(App, { providers: [
+    ...appProviders(),
+    provideAppInitializer(() => { router = inject(Router); }),
+  ] });
   const user = userEvent.setup();
   const press = (name: string) => user.press(screen.getByRole('button', { name }));
+  const go = async (url: string) => {
+    await router.navigateByUrl(url);
+    await settle();
+    expect(router.url).toBe(url);
+  };
+  await screen.findByText('Todas · 3');
   await press('Agregar');
-  expect(screen.getByText('Progreso · 1 de 3')).toBeTruthy();
   await user.type(screen.getByTestId('draft'), 'Leer');
   await press('Agregar');
-  await user.press(screen.getByRole('checkbox', {name: 'Leer'}));
-  expect(screen.getByText('Progreso · 2 de 4')).toBeTruthy();
-  await press('Pendientes');
+  await go('/por-hacer');
+  expect(screen.getByText('Por hacer · 2')).toBeTruthy();
+  await user.press(screen.getAllByRole('button', {name: 'Iniciar'})[0]);
   expect(screen.queryByText('Leer')).toBeNull();
-  await press('Hechas');
+  await go('/pendientes');
+  await user.press(screen.getByRole('checkbox', {name: 'Leer'}));
+  await go('/completadas');
+  expect(screen.getByText('Progreso · 2 de 4')).toBeTruthy();
   await press('Eliminar Leer');
+  await go('/todas');
   expect(screen.getByText('Progreso · 1 de 3')).toBeTruthy();
 });
-

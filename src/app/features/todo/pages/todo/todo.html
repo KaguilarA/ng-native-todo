@@ -1,0 +1,18 @@
+<scroll-view style="flex: 1">
+  <view class="body">
+    <text class="brand">NG NATIVE   /   LAB 01</text>
+    <text class="title">{{ filter() }} · {{ visible().length }}</text>
+    <app-todo-progress [done]="store.done()" [total]="store.tasks().length"
+      [percent]="store.percent()" [event]="event()" />
+    @if (filter() === 'Todas' || filter() === 'Por hacer') {
+      <app-todo-form (created)="add($event)" (typing)="event.set('changeText')" />
+    }
+    @for (task of visible(); track task.id) {
+      <app-todo-item [task]="task"
+        (changed)="store.setStatus(task.id, $event); event.set('press · cambiar estado')"
+        (removed)="store.remove(task.id); event.set('press · eliminar')" />
+    } @empty {
+      <text class="label">No hay tareas en esta vista.</text>
+    }
+  </view>
+</scroll-view>

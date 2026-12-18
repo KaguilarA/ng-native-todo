@@ -1,0 +1,10 @@
+:host { flex: 1; }
+.body {
+  --mat-card-elevated-container-color: transparent;
+  --mat-card-elevated-container-elevation: none;
+  --mat-card-filled-container-elevation: none;
+  --mat-card-elevated-container-shape: 18px;
+  padding: 22px; gap: 12px; }
+.brand { color: #6344bb; font-weight: 700; letter-spacing: 2px; font-size: 12px; }
+.title { font-size: 36px; font-weight: 800; color: #211a36; }
+.label { color: #402778; font-size: 13px; font-weight: 600; }

@@ -1,0 +1,18 @@
+<mat-card appearance="filled" class="task">
+  <view class="row">
+    <pressable class="toggle" accessibilityRole="checkbox" [accessibilityLabel]="task().title" [accessibilityState]="{checked: task().status === 'Completadas'}" (press)="changed.emit(task().status === 'Completadas' ? 'Por hacer' : 'Completadas')">
+      <text class="check">{{ task().status === 'Completadas' ? '✓' : '○' }}</text>
+      <text class="name" [class.finished]="task().status === 'Completadas'">{{ task().title }}</text>
+    </pressable>
+    <pressable class="remove" accessibilityRole="button" [accessibilityLabel]="'Eliminar ' + task().title" (press)="removed.emit()"><text class="cross">×</text></pressable>
+  </view>
+  <view class="meta">
+    <text class="status">{{ task().status }}</text>
+    @if (task().status !== 'Completadas') {
+      <pressable accessibilityRole="button" class="action"
+        (press)="changed.emit(task().status === 'Por hacer' ? 'Pendientes' : 'Por hacer')">
+        <text class="actionText">{{ task().status === 'Por hacer' ? 'Iniciar' : 'Pausar' }}</text>
+      </pressable>
+    }
+  </view>
+</mat-card>

@@ -11,12 +11,14 @@
     "@angular/forms": "^22",
     "@angular/material": "^22",
     "@angular/platform-browser": "^22",
+    "@angular/router": "^22.3.4",
     "@ng-native/components": "0.34.1",
     "@ng-native/device": "0.34.1",
     "@ng-native/fabric": "0.34.1",
     "@ng-native/icons": "0.34.1",
     "@ng-native/metro": "0.34.1",
     "@ng-native/platform": "0.34.1",
+    "@ng-native/router": "^0.34.1",
     "@ng-native/web-compat": "0.34.1",
     "expo": "~58.1.0",
     "expo-status-bar": "~58.0.3",
@@ -24,6 +26,7 @@
     "react": "19.3.0",
     "react-native": "0.88.2",
     "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.31.0",
     "react-native-svg": "15.16.0"
   },
   "devDependencies": {

@@ -1,0 +1,4 @@
+<view class="row">
+  <text-input testID="draft" class="field" accessibilityLabel="Nueva tarea" placeholder="Nueva tarea" [value]="draft()" (changeText)="draft.set($event); typing.emit()" (submitEditing)="submit()" />
+  <pressable class="add" accessibilityRole="button" accessibilityLabel="Agregar" (press)="submit()"><text class="white">+</text></pressable>
+</view>

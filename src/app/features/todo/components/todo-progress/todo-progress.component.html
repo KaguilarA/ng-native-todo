@@ -1,0 +1,11 @@
+<mat-card appearance="filled" class="hero">
+  <text class="white">Progreso · {{ done() }} de {{ total() }}</text>
+  <view class="track"><view class="bar" [style.width]="percent() + '%'"/></view>
+  <pressable accessibilityRole="button" (press)="inspect.set(!inspect())">
+    <text class="info">{{ inspect() ? 'Ocultar detalles  −' : '¿Cómo funciona?  +' }}</text>
+  </pressable>
+  @if (inspect()) {
+    <text class="info">MatCard de Angular Material agrupa el progreso. TextInput recibe el texto y Pressable emite press. Angular recalcula el progreso con computed() y Fabric actualiza las vistas nativas.</text>
+    <text class="info">Último evento · {{ event() }}</text>
+  }
+</mat-card>

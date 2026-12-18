@@ -1,0 +1,6 @@
+.row { flex-direction: row; align-items: center; gap: 8px; }
+.add { justify-content: center; align-items: center; }
+.white { color: white; font-size: 21px; font-weight: 700; }
+.field { flex: 1; background-color: #ebe7f5; border-radius: 16px; height: 52px; padding: 12px; font-size: 16px; color: #211a36; }
+.add { width: 52px; height: 52px; background-color: #5334a5; border-radius: 16px; }
+pressable:active { opacity: 0.6; }

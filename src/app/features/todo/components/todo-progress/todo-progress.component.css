@@ -1,0 +1,7 @@
+mat-card.hero { background-color: #5334a5; border-radius: 24px; padding: 20px; }
+.white { color: white; font-size: 21px; font-weight: 700; }
+.track { background-color: #8066c8; margin-top: 16px; }
+.track, .bar { height: 8px; border-radius: 4px; }
+.bar { background-color: #96f3d1; }
+.info { color: #f2ecff; padding-top: 14px; line-height: 21px; }
+pressable:active { opacity: 0.6; }

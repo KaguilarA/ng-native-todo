@@ -1,0 +1,5 @@
+<native-tabs-outlet>
+  @for (tab of tabs; track tab.path) {
+    <native-tab [path]="tab.path" [title]="tab.title" />
+  }
+</native-tabs-outlet>

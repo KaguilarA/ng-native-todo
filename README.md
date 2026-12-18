@@ -13,29 +13,37 @@ npm start
 
 Escanea el QR de Metro con Expo Go compatible con SDK 58 en la misma red. También puedes ejecutar `npm run android` con un emulador abierto o `npm run ios` en un Mac con Xcode.
 
-1. Abre **¿Cómo funciona?** y escribe una tarea. El panel registra el evento nativo `changeText`.
-2. Pulsa **+**. La tarea aparece arriba y el filtro vuelve a Todas. Se descartan las entradas en blanco.
-3. Elige **Pendientes** y toca el texto de la tarea. Desaparece del filtro y aumenta el progreso global.
-4. En **Hechas**, vuelve a tocarla para reabrirla o pulsa **×** para eliminarla.
+## Navegación y filtros
 
-El estado vive en memoria. Al reiniciar la app vuelven las tres tareas de ejemplo.
+Cada pestaña abre una ruta real de Angular Router. Angular Native dibuja la barra nativa con `NativeTabsOutlet` y `NativeTab`. La aplicación define los filtros y su significado.
 
-## Qué hace ng native
+| Ruta | Vista | Qué probar |
+| --- | --- | --- |
+| `/todas` | Todas | Ver el conjunto completo y añadir una tarea. |
+| `/por-hacer` | Por hacer | Crear tareas o pulsar Iniciar para moverlas a Pendientes. |
+| `/pendientes` | Pendientes | Ver tareas iniciadas. Pausar las devuelve a Por hacer. |
+| `/completadas` | Completadas | Tocar el título de una tarea terminada para reabrirla en Por hacer. |
 
-[El arranque](src/main.ts) registra la aplicación con Expo y llama a `mount`. Angular crea el componente y Angular Native envía el árbol a Fabric, el motor de renderizado de React Native. La pantalla se compone de vistas nativas sin WebView.
+La raíz y las rutas desconocidas redirigen a `/todas`. El número del título corresponde a la pestaña y el progreso siempre cuenta la lista completa.
 
-En [el componente](src/app/app.ts), sigue una pulsación desde la plantilla hasta la actualización de pantalla.
+1. En **Por hacer**, abre **¿Cómo funciona?** y escribe «Leer». El panel muestra el evento nativo `changeText`. Pulsa **+**.
+2. Pulsa **Iniciar** en «Leer». La fila sale del filtro actual. Abre **Pendientes** y pulsa **Pausar**. Vuelve a **Por hacer**.
+3. Toca el título «Leer» para completarla. Abre **Completadas** y comprueba el progreso. Pulsa **×** para eliminarla.
+4. Vuelve a **Todas**. Al reiniciar la aplicación se recuperan las tres tareas iniciales porque el estado vive en memoria.
 
-| Pieza | Función |
-| --- | --- |
-| SafeAreaView y ScrollView | Respetan los bordes del dispositivo y permiten desplazar una lista corta. |
-| TextInput | Emite changeText y guarda el borrador en una señal. |
-| Pressable | Emite press. Cada fila expone el rol checkbox y su estado marcado. |
-| toggle(id) | Sustituye la tarea en la señal tasks sin mutar el objeto anterior. |
-| computed y @for | Recalculan el progreso y el filtro. El identificador estable permite conservar las filas restantes. |
-| MatCard | Agrupa el resumen y cada tarea. Los colores y radios se definen en los estilos del componente. |
+## Arquitectura por features
 
-**Experimento**. Cambia el valor inicial de `filter` a `'Pendientes'`. Verás dos filas y un progreso de 1 de 3 porque `done` lee la lista completa. Para calcularlo solo sobre el filtro, cambia tanto el numerador como el denominador para que lean `visible()`.
+[El arranque](src/main.ts) registra la app con Expo y monta Angular sobre Fabric. [app.config.ts](src/app/app.config.ts) configura el router nativo y la vinculación de datos de ruta a entradas del componente. [app.routes.ts](src/app/app.routes.ts) carga la feature bajo demanda.
+
+- [todo.tabs.ts](src/app/features/todo/todo.tabs.ts) define las rutas y etiquetas que usan tanto la barra como [todo.routes.ts](src/app/features/todo/todo.routes.ts).
+- [TodoPage](src/app/features/todo/pages/todo/todo.ts) recibe el filtro como `input.required`. Su señal calculada deriva las filas visibles. Cada ruta carga la misma página a través de su propio índice de carpeta.
+- [TodoStore](src/app/features/todo/services/todo.store.ts) se proporciona en la ruta padre. Las pestañas comparten los datos y cada una conserva su filtro. Solo el servicio modifica la señal de tareas.
+- [Componentes](src/app/features/todo/components/index.ts) agrupa la navegación, el formulario, el progreso y la fila. Cada componente usa OnPush, una plantilla HTML externa y estilos propios.
+- [Interfaces](src/app/interfaces/index.ts) define las tareas y los filtros. El tipo de estado excluye Todas porque es una vista agregada.
+
+Para seguir una interacción, abre [la fila](src/app/features/todo/components/todo-item/todo-item.component.html). Al pulsar **Iniciar**, Pressable emite `press`. La fila comunica el estado por `changed`, [la página](src/app/features/todo/pages/todo/todo.html) llama a `setStatus` y Angular recalcula las filas visibles. Fabric actualiza la pantalla.
+
+Más información en la [guía de navegación de Angular Native](https://ng-native.com/packages/router).
 
 ## Angular Material y compatibilidad
 
