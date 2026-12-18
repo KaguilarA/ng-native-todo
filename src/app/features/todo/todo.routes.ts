@@ -1,4 +1,5 @@
 import type { Routes } from '@angular/router';
+import { TodoPage } from './pages/todo';
 import { TodoStore } from './services/todo.store';
 import { todoTabs } from './todo.tabs';
 
@@ -10,7 +11,7 @@ export const todoRoutes: Routes = [{
     ...todoTabs.map(tab => ({
       path: tab.path,
       data: { filter: tab.title },
-      loadComponent: () => import('./pages/todo').then(m => m.TodoPage),
+      component: TodoPage,
     })),
     { path: '**', redirectTo: 'todas' },
   ],

@@ -33,10 +33,10 @@ La raíz y las rutas desconocidas redirigen a `/todas`. El número del título c
 
 ## Arquitectura por features
 
-[El arranque](src/main.ts) registra la app con Expo y monta Angular sobre Fabric. [app.config.ts](src/app/app.config.ts) configura el router nativo y la vinculación de datos de ruta a entradas del componente. [app.routes.ts](src/app/app.routes.ts) carga la feature bajo demanda.
+[El arranque](src/main.ts) registra la app con Expo y monta Angular sobre Fabric. [app.config.ts](src/app/app.config.ts) configura el router nativo y la vinculación de datos de ruta a entradas del componente. [app.routes.ts](src/app/app.routes.ts) incluye la feature en el paquete inicial para que Expo Go pueda abrir la primera pantalla sin solicitar paquetes adicionales a Metro.
 
 - [todo.tabs.ts](src/app/features/todo/todo.tabs.ts) define las rutas y etiquetas que usan tanto la barra como [todo.routes.ts](src/app/features/todo/todo.routes.ts).
-- [TodoPage](src/app/features/todo/pages/todo/todo.ts) recibe el filtro como `input.required`. Su señal calculada deriva las filas visibles. Cada ruta carga la misma página a través de su propio índice de carpeta.
+- [TodoPage](src/app/features/todo/pages/todo/todo.ts) recibe el filtro como `input.required`. Su señal calculada deriva las filas visibles. Las cuatro rutas comparten la misma página y reciben distintos filtros.
 - [TodoStore](src/app/features/todo/services/todo.store.ts) se proporciona en la ruta padre. Las pestañas comparten los datos y cada una conserva su filtro. Solo el servicio modifica la señal de tareas.
 - [Componentes](src/app/features/todo/components/index.ts) agrupa la navegación, el formulario, el progreso y la fila. Cada componente usa OnPush, una plantilla HTML externa y estilos propios.
 - [Interfaces](src/app/interfaces/index.ts) define las tareas y los filtros. El tipo de estado excluye Todas porque es una vista agregada.
