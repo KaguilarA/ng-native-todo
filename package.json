@@ -1,0 +1,46 @@
+{
+  "name": "ng-native-todo",
+  "version": "0.34.1",
+  "description": "Tareas con Angular Native y Material",
+  "license": "MIT",
+  "main": "src/main.ts",
+  "dependencies": {
+    "@angular/cdk": "^22",
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0",
+    "@angular/forms": "^22",
+    "@angular/material": "^22",
+    "@angular/platform-browser": "^22",
+    "@ng-native/components": "0.34.1",
+    "@ng-native/device": "0.34.1",
+    "@ng-native/fabric": "0.34.1",
+    "@ng-native/icons": "0.34.1",
+    "@ng-native/metro": "0.34.1",
+    "@ng-native/platform": "0.34.1",
+    "@ng-native/web-compat": "0.34.1",
+    "expo": "~58.1.0",
+    "expo-status-bar": "~58.0.3",
+    "expo-system-ui": "~58.0.6",
+    "react": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-svg": "15.16.0"
+  },
+  "devDependencies": {
+    "@angular/compiler-cli": "^22.0.0",
+    "@babel/core": "^7.29.7",
+    "@ng-native/testing": "0.34.1",
+    "@types/react": "~19.3.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.0.0"
+  },
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "typecheck": "node metro.config.js && ngc -p tsconfig.json --noEmit",
+    "test": "vitest run --project node",
+    "postinstall": "node fix-metro.cjs"
+  },
+  "private": true
+}
