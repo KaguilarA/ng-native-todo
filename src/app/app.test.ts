@@ -1,7 +1,8 @@
 import { inject, provideAppInitializer } from '@angular/core';
 import { Router } from '@angular/router';
 import { render, screen, userEvent, settle } from '@ng-native/testing';
-import { expect, test } from 'vitest';
+import { SvgImages } from '@ng-native/icons';
+import { expect, test, vi } from 'vitest';
 import { App } from './app';
 import { appProviders } from './app.config';
 
@@ -33,4 +34,28 @@ test('conserva tareas al navegar por los cuatro filtros', async () => {
   await press('Eliminar Leer');
   await go('/todas');
   expect(screen.getByText('Progreso · 1 de 3')).toBeTruthy();
+});
+
+test.each(['android', 'ios'] as const)('envía cuatro títulos e iconos a Fabric en %s', async os => {
+  const draw = vi.spyOn(SvgImages.prototype, 'render').mockResolvedValue({ uri: 'test://tab' });
+  try {
+    const { fabric } = await render(App, { os, providers: appProviders() });
+    await screen.findByText('Todas · 3');
+    await settle();
+    const nodes = [...fabric.committed];
+    for (const node of nodes) nodes.push(...node.children);
+    const tabs = nodes.filter(node => node.viewName.startsWith('RNSTabsScreen'));
+    expect(tabs.map(tab => tab.props.title)).toEqual(['Todas', 'Por hacer', 'Pendientes', 'Completadas']);
+    expect(new Set(draw.mock.calls.map(([svg]) => svg)).size).toBe(4);
+    for (const { props } of tabs) {
+      if (os === 'android') {
+        expect(props.standardAppearance).toMatchObject({ tabBarItemLabelVisibilityMode: 'labeled' });
+        expect(props.imageIconResource).toBeTruthy();
+      } else {
+        expect(props.iconImageSource).toBeTruthy();
+      }
+    }
+  } finally {
+    draw.mockRestore();
+  }
 });

@@ -1,5 +1,12 @@
-<native-tabs-outlet>
+<native-tabs-outlet tintColor="#5334a5" backgroundColor="#ffffff" colorScheme="light">
   @for (tab of tabs; track tab.path) {
-    <native-tab [path]="tab.path" [title]="tab.title" />
+    <native-tab
+      [path]="tab.path"
+      [title]="tab.title"
+      [accessibilityLabel]="tab.title"
+      [icon]="tab.icon"
+      [standardAppearance]="appearance"
+      [scrollEdgeAppearance]="appearance"
+    />
   }
 </native-tabs-outlet>
